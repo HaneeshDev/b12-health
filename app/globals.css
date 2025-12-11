@@ -1,26 +1,80 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
+/* Light Mode Variables */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #f6f8fb;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --primary: #4f46e5;
+  --accent: #06b6d4;
+  --shadow: 0 6px 18px rgba(16,24,40,0.06);
+  --radius: 12px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Dark Mode Variables */
+.dark {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --muted: #94a3b8;
+  --primary: #818cf8;
+  --accent: #22d3ee;
+  --shadow: 0 6px 24px rgba(0,0,0,0.45);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* Apply the theme */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--muted);
+  transition: background 0.25s, color 0.25s;
+}
+
+/* Keep your classes (but we’ll replace most with Tailwind later) */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px 20px;
+  transition: background 0.25s, box-shadow 0.25s;
+}
+
+.container{max-width:1100px;margin:28px auto;padding:20px;}
+.header {display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;}
+/* .card {background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;} */
+.grid {display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
+.button {background:var(--primary);color:white;padding:10px 14px;border-radius:10px;border:none;cursor:pointer;}
+.small-btn{background:#fff;border:1px solid #e6e6f7;color:var(--primary);padding:8px 10px;border-radius:8px;cursor:pointer;}
+.h1{font-size:24px;font-weight:700;color:#0f172a;}
+.sub{color:var(--muted);font-size:14px;margin-top:6px;}
+.formInput{width:100%;padding:12px;border-radius:10px;border:1px solid #e6e9f2;margin-top:8px;font-size:14px;}
+.formLabel{font-weight:600;color:#0f172a;font-size:13px;}
+.formRow{margin-bottom:12px;}
+.nav{display:flex;gap:12px;align-items:center;}
+.nav a{color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:8px;}
+.nav a.active{background:rgba(79,70,229,0.08);color:var(--primary)}
+.small{font-size:12px;color:var(--muted);}
+.table{width:100%;border-collapse:collapse;}
+.table th, .table td{padding:10px;border-bottom:1px solid #f1f5f9;text-align:left;}
+.empty{padding:30px;text-align:center;color:var(--muted);}
+.heroImage{width:100%;border-radius:12px;margin-top:12px;box-shadow:var(--shadow);}
+/* Fix small module buttons */
+.module .button {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 10px;
+  background: var(--primary);
+  color: white !important;
+  font-size: 14px;
+  font-weight: 500;
+  width: auto !important;
+  text-align: center;
+  margin-top: 12px;
+  box-shadow: var(--shadow);
+}
+
+.module .button:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+  transition: 0.2s ease;
 }
